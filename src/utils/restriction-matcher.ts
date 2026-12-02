@@ -10,8 +10,8 @@ export interface CompiledRestrictionRule extends MatchableRule {
   segments: ('**' | RegExp)[]
 }
 
-export type AccessPolicyDecision
-  = | {
+export type AccessPolicyDecision =
+  | {
     blocked: false
     blockedBy?: undefined
     matchingRestrictions?: undefined

@@ -313,9 +313,9 @@ interface LiveCalls {
  * Tenant-bound transport, or the reason there is none (CLI before
  * set-active-tenant, server request without usable auth).
  */
-type TenantTransport
-  = | { safeFetch: SafeFetchGlobal, tenantUrl: string, authHeaders: Record<string, string> }
-    | { error: string }
+type TenantTransport =
+  | { safeFetch: SafeFetchGlobal, tenantUrl: string, authHeaders: Record<string, string> }
+  | { error: string }
 
 function createLiveCalls(tenant: TenantTransport): LiveCalls {
   // One MCP session per namespace per run, opened lazily on first use and
