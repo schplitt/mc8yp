@@ -196,8 +196,8 @@ catalogs:
       specifier: ^0.1.2
       version: 0.1.2
     '@iso4/sandbox':
-      specifier: ^0.9.0
-      version: 0.9.0
+      specifier: ^0.10.0
+      version: 0.10.0
     '@napi-rs/keyring':
       specifier: ^2.1.2
       version: 2.1.2
@@ -278,7 +278,7 @@ importers:
     dependencies:
       '@iso4/sandbox':
         specifier: 'catalog:'
-        version: 0.9.0
+        version: 0.10.0
       '@napi-rs/keyring':
         specifier: 'catalog:'
         version: 2.1.2
@@ -564,33 +564,33 @@ packages:
     resolution: {integrity: sha512-goQpMSOrGME0qvRJHSshQs4fIw5CZ16+h16jtbM6hYKKQ/Nuc36er4h3hgI01Vt3UxLbvesaH9haslbXpnM7Xw==}
     engines: {node: '>=24.0.0'}
 
-  '@iso4/sandbox@0.9.0':
-    resolution: {integrity: sha512-q2PQ5Pcp5nS4ZWJAtVeNb/f845RZ1bRKmq/dwriq7vY92U+tgtU5DczLEHRnTBRhkcIIAeuzV30TXBDoECxCXA==}
+  '@iso4/sandbox@0.10.0':
+    resolution: {integrity: sha512-8YlaUIVyZE958l96AtLF4UQmNyMXmgejlEk2daDo8wWbrrtOZNO1Z+t51jHW6Lzh4yICCA3SLPh6kp3chzjvSA==}
     engines: {node: '>=24.0.0'}
 
-  '@iso4/v8-darwin-arm64@0.9.0':
-    resolution: {integrity: sha512-hleVPfB2t1d1Gi4d5L6I244Y/nuDSyYhaM5TPzg3C5+x2dzaQbqJXu0ny3mZG4XSgaFEFggUcXhxzY2NcsUyyA==}
+  '@iso4/v8-darwin-arm64@0.10.0':
+    resolution: {integrity: sha512-UNiZfG1nFOHE1NvRQJupmB5VZklRgwfcaDT6CO21QtmgJz5S1q6Dec1ZyOcCU+9SR3/4RVXnW9VRrKW5X25BEg==}
     engines: {node: '>=24.0.0'}
     cpu: [arm64]
     os: [darwin]
     hasBin: true
 
-  '@iso4/v8-darwin-x64@0.9.0':
-    resolution: {integrity: sha512-vffFuIqH/LiB75DD1cQH7K2KmhR5CmuOhLEknFYL/wZRG9xjDlPe9GvnHPqRGjQrhJauSEtnejEAtdDhcx6Uug==}
+  '@iso4/v8-darwin-x64@0.10.0':
+    resolution: {integrity: sha512-9o4yU23ycLG/4rAY7G3e+zyXWUOiA0IVE7eAYc/1vNEZ4mF7GXBDLxywdhnkZsvQtv4Vz9vEgMpwklfS79PRRQ==}
     engines: {node: '>=24.0.0'}
     cpu: [x64]
     os: [darwin]
     hasBin: true
 
-  '@iso4/v8-linux-arm64-gnu@0.9.0':
-    resolution: {integrity: sha512-Ebpzk7GnK3qpY/NsstReYAZrOgswKQF8g9dfPzoQSTDS8HNaGu2Xn0WcpyiGWIYG2ORZ34HVIDIbzDEq5ayLzg==}
+  '@iso4/v8-linux-arm64-gnu@0.10.0':
+    resolution: {integrity: sha512-LKNJ0IYBF6qriLuvKW+dkW8oKrumYY15mQ91JzcdK8G0vGc6udRRQ71QyzA5sGvNmVAmEdAvEMS+u6c31bj3UQ==}
     engines: {node: '>=24.0.0'}
     cpu: [arm64]
     os: [linux]
     hasBin: true
 
-  '@iso4/v8-linux-x64-gnu@0.9.0':
-    resolution: {integrity: sha512-wBQg11H3TqHDIkBNgnRXHMrJmn5LQy6lcI1pS0HQ6Wyy+DUtu7x4yoovfDlQHZ89LpELmeY/d+NrbzUy0HvPQw==}
+  '@iso4/v8-linux-x64-gnu@0.10.0':
+    resolution: {integrity: sha512-ct8ZnKWID5MlPeor7gFxIyzVQS0egQAQWX3lrla2EfDVSld7Tk5JYQhY/ShXauThzPM0buz/JN5xcIU9qaS9EA==}
     engines: {node: '>=24.0.0'}
     cpu: [x64]
     os: [linux]
@@ -3245,23 +3245,23 @@ snapshots:
       rou3: 0.8.1
       undici: 6.29.1
 
-  '@iso4/sandbox@0.9.0':
+  '@iso4/sandbox@0.10.0':
     optionalDependencies:
-      '@iso4/v8-darwin-arm64': 0.9.0
-      '@iso4/v8-darwin-x64': 0.9.0
-      '@iso4/v8-linux-arm64-gnu': 0.9.0
-      '@iso4/v8-linux-x64-gnu': 0.9.0
+      '@iso4/v8-darwin-arm64': 0.10.0
+      '@iso4/v8-darwin-x64': 0.10.0
+      '@iso4/v8-linux-arm64-gnu': 0.10.0
+      '@iso4/v8-linux-x64-gnu': 0.10.0
 
-  '@iso4/v8-darwin-arm64@0.9.0':
+  '@iso4/v8-darwin-arm64@0.10.0':
     optional: true
 
-  '@iso4/v8-darwin-x64@0.9.0':
+  '@iso4/v8-darwin-x64@0.10.0':
     optional: true
 
-  '@iso4/v8-linux-arm64-gnu@0.9.0':
+  '@iso4/v8-linux-arm64-gnu@0.10.0':
     optional: true
 
-  '@iso4/v8-linux-x64-gnu@0.9.0':
+  '@iso4/v8-linux-x64-gnu@0.10.0':
     optional: true
 
   '@jridgewell/resolve-uri@3.1.2': {}
