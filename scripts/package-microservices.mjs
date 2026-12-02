@@ -41,7 +41,7 @@ function run(command, args, cwd = rootDir) {
 }
 
 function renderDockerfile(version) {
-  return `FROM node:24-bookworm-slim AS deps
+  return `FROM node:26-bookworm-slim AS deps
 
 WORKDIR /app
 
@@ -52,7 +52,7 @@ COPY pnpm-workspace.yaml ./pnpm-workspace.yaml
 RUN npm install -g pnpm@${pnpmVersion} \
   && pnpm install --prod --frozen-lockfile
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:26-bookworm-slim AS runtime
 
 WORKDIR /app
 

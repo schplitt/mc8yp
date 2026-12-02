@@ -134,9 +134,9 @@ export async function resolveExternalMcpCandidates(
 
   // Pass 1 is sequential and synchronous: namespace claims are order-dependent,
   // so they cannot be decided inside the concurrent probe pass below.
-  type Planned
-    = | { resolution: ExternalMcpResolution }
-      | { resolution: ExternalMcpResolution, config: ExternalMcpServerConfig }
+  type Planned =
+    | { resolution: ExternalMcpResolution }
+    | { resolution: ExternalMcpResolution, config: ExternalMcpServerConfig }
 
   const planned: Planned[] = candidates.map((candidate) => {
     const rawName = typeof (candidate as { name?: unknown })?.name === 'string'
