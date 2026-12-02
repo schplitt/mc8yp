@@ -315,7 +315,7 @@
           "openConnections",
           "warmInstances",
           "idleInstances",
-          "idleHeapBytes",
+          "idleMemoryBytes",
           "budgetBytes",
           "rssBytes",
           "usageBytes",
@@ -342,7 +342,7 @@
           "openConnections": {
             "type": "integer",
             "minimum": 0,
-            "description": "Host-side count of runtime connections as the pool tracks them (the dedicated `stats()` control connection not included). Runs are multiplexed onto shared connections — another is opened only once all are at the internal per-connection cap — and a connection that has carried nothing for 30 s is closed, one always kept. It is a ledger, not a socket probe: a connection that died stays counted until the next run observes and replaces it."
+            "description": "Host-side count of runtime connections as the pool tracks them (the dedicated `stats()` control connection not included). Runs are multiplexed onto shared connections — another is opened only once all are at the internal per-connection cap — and connections are kept for the process lifetime, so this rises to roughly the concurrency high-water mark divided by that cap and stays there. It is a ledger, not a socket probe: a connection that died stays counted until the next run observes and replaces it."
           },
           "warmInstances": {
             "type": "integer",
@@ -354,10 +354,10 @@
             "minimum": 0,
             "description": "Idle warm instances ready to serve their prefix without a cold start."
           },
-          "idleHeapBytes": {
+          "idleMemoryBytes": {
             "type": "integer",
             "minimum": 0,
-            "description": "Summed heap of the idle instances in bytes, each measured after its last call."
+            "description": "Summed memory of the idle instances in bytes (JS heap plus buffer memory: ArrayBuffers, typed arrays and stream chunks), each measured after its last call. Named `idleHeapBytes` and heap-only before `@iso4/sandbox` 0.10."
           },
           "budgetBytes": {
             "type": "integer",
@@ -377,7 +377,7 @@
           "hardLineBytes": {
             "type": "integer",
             "minimum": 0,
-            "description": "The isolate admission line in bytes: 90% of the container limit minus the host reserve (`hostReserveMb`, 128 MB by default). A run needing a new isolate that would not fit under it fails with `ERR_CAPACITY_MEMORY`. 0 = no container limit readable, line disabled."
+            "description": "The isolate admission line in bytes: 90% of the container limit minus the host reserve (`hostReserveMb`, 128 MB by default). A run needing a new isolate whose `memoryMb` would not fit under it fails with `ERR_CAPACITY_MEMORY`. 0 = no container limit readable, line disabled."
           },
           "underPressure": {
             "type": "boolean",
