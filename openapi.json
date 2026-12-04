@@ -318,7 +318,6 @@
           "idleMemoryBytes",
           "budgetBytes",
           "rssBytes",
-          "usageBytes",
           "hardLineBytes",
           "underPressure",
           "prefixes"
@@ -362,17 +361,12 @@
           "budgetBytes": {
             "type": "integer",
             "minimum": 0,
-            "description": "The memory mark the runtime sheds against, in bytes. 0 = watermarks disabled. Utilization is `usageBytes / budgetBytes`."
+            "description": "The memory mark the runtime sheds against, in bytes: the runtime process's own RSS is measured against it, not the whole container. Utilization is `rssBytes / budgetBytes`."
           },
           "rssBytes": {
             "type": "integer",
             "minimum": 0,
-            "description": "The runtime child process's own resident set size in bytes at snapshot time. 0 when the platform offers no reader."
-          },
-          "usageBytes": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Measured global container memory in bytes at snapshot time (cgroup working set including the Node host; equals the child's RSS where no cgroup exists; 0 when neither is readable)."
+            "description": "The runtime child process's own resident set size in bytes at snapshot time — the signal both capacity lines act on. Container memory (including the Node host) is not reported; `usageBytes` was removed in `@iso4/sandbox` 0.11."
           },
           "hardLineBytes": {
             "type": "integer",
