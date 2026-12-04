@@ -3,7 +3,7 @@ import http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { encode } from '@toon-format/toon'
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { BLOCKED_REQUEST_PREFIX, disposeSandbox, execute } from '../src/codemode/execute'
+import { BLOCKED_REQUEST_PREFIX, createCumulocitySafeFetch, disposeSandbox, execute } from '../src/codemode/execute'
 import { disposeAllSandboxSessions } from '../src/codemode/sandbox'
 import type { Spec } from '../src/utils/capability-resolution'
 import { bustCapabilityCache, setCachedCapabilities } from '../src/utils/capability-discovery'
@@ -436,6 +436,87 @@ describe('live requests — success path', () => {
     } finally {
       restore()
     }
+  })
+})
+
+// ─────────────────────────────────────────────────────────────────────────
+// The safeFetch origin rule routes everything through `/**` (rou3 inside
+// @iso4/fetch). Policy lives in mc8yp's own matcher, so the route must pass
+// every path and change none. Expected server-side paths were recorded
+// against @iso4/fetch 0.1.2 (rou3 0.8) and must hold on later versions.
+// ─────────────────────────────────────────────────────────────────────────
+
+describe('safeFetch catch-all route', () => {
+  let testServer: TestServer
+
+  beforeEach(async () => {
+    testServer = await startTestServer()
+  })
+
+  afterEach(async () => {
+    await testServer.close()
+  })
+
+  const ROUTED_PATHS: Array<[string, string]> = [
+    ['/', '/'],
+    ['', '/'],
+    ['/a', '/a'],
+    ['/a/', '/a/'],
+    ['/a/b/c/d/e/f/g', '/a/b/c/d/e/f/g'],
+    ['/a//b', '/a//b'],
+    ['/a.json', '/a.json'],
+    ['/.well-known/x', '/.well-known/x'],
+    ['/inventory/managedObjects/123/', '/inventory/managedObjects/123/'],
+    ['/a%2Fb', '/a%2Fb'],
+    ['/a%2fb/c', '/a%2fb/c'],
+    ['/a%20b', '/a%20b'],
+    ['/a b', '/a%20b'],
+    ['/a?x=1', '/a?x=1'],
+    ['/a/?x=1&y=2', '/a/?x=1&y=2'],
+    ['/?q=$filter=(name eq \'x\')', '/?q=$filter=(name%20eq%20%27x%27)'],
+    ['/a/../b', '/b'],
+    ['/%2e%2e/x', '/x'],
+    ['/a;b=c', '/a;b=c'],
+    ['/a:b', '/a:b'],
+    ['/a*b', '/a*b'],
+    ['/a(b)', '/a(b)'],
+    ['/a/**', '/a/**'],
+    ['/a-b/c-d', '/a-b/c-d'],
+    ['/a%00b', '/a%00b'],
+    [`/deep/${'x/'.repeat(200)}`, `/deep/${'x/'.repeat(200)}`],
+  ]
+
+  it.each(ROUTED_PATHS)('routes %j unchanged for every method', async (path, expected) => {
+    const safeFetch = createCumulocitySafeFetch(testServer.url, {})
+    for (const method of ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS']) {
+      testServer.requests.length = 0
+      await safeFetch.handler(`${testServer.url}${path}`, { method })
+      expect(testServer.requests.map((r) => `${r.method} ${r.url}`)).toEqual([`${method} ${expected}`])
+    }
+  })
+
+  it('still blocks restricted and non-allowed paths before any request is sent', async () => {
+    const safeFetch = createCumulocitySafeFetch(
+      testServer.url,
+      {},
+      [parseSingleRule('DELETE:/inventory/**')],
+      [parseSingleAllowRule('/inventory/**')],
+    )
+    await expect(safeFetch.handler(`${testServer.url}/inventory/managedObjects/1`, { method: 'DELETE' })).rejects.toThrow(BLOCKED_REQUEST_PREFIX)
+    await expect(safeFetch.handler(`${testServer.url}/alarm/alarms.json`, { method: 'GET' })).rejects.toThrow(BLOCKED_REQUEST_PREFIX)
+    await expect(safeFetch.handler(`${testServer.url}/inventory/../alarm/alarms`, { method: 'GET' })).rejects.toThrow(BLOCKED_REQUEST_PREFIX)
+    expect(testServer.requests).toHaveLength(0)
+
+    await safeFetch.handler(`${testServer.url}/inventory/managedObjects/1`, { method: 'GET' })
+    expect(testServer.requests.map((r) => r.url)).toEqual(['/inventory/managedObjects/1'])
+  })
+
+  it('does not route requests to another origin', async () => {
+    const safeFetch = createCumulocitySafeFetch(testServer.url, {})
+    const otherPort = new URL(testServer.url).port === '1' ? '2' : '1'
+    await expect(safeFetch.handler(`http://127.0.0.1:${otherPort}/`, { method: 'GET' })).rejects.toThrow()
+    await expect(safeFetch.handler(testServer.url.replace('127.0.0.1', 'localhost'), { method: 'GET' })).rejects.toThrow()
+    expect(testServer.requests).toHaveLength(0)
   })
 })
 
