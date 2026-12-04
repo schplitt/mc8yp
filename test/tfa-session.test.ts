@@ -296,8 +296,7 @@ describe('getFreshCliCredentials', () => {
     ['the page cannot start', () => {
       serveFailure.error = new Error('EADDRNOTAVAIL')
     }],
-    ['the keyring re-read fails', () => {
-      const expiring = storedCreds(Date.now() + 60_000)
+    ['the keyring re-read fails', (expiring: UserC8yAuth) => {
       globalThis._getCredentialsByTenantUrl = vi.fn()
         .mockResolvedValueOnce(expiring)
         .mockRejectedValue(new Error('keyring busy'))
@@ -306,7 +305,7 @@ describe('getFreshCliCredentials', () => {
     const expiring = storedCreds(Date.now() + 60_000)
     globalThis._getCredentialsByTenantUrl = vi.fn(async () => expiring)
     stubClient('url')
-    arrange()
+    arrange(expiring)
     const elicit = vi.spyOn(c8yMcpServer, 'elicitation')
 
     await expect(getFreshCliCredentials(TENANT)).resolves.toEqual(expiring)
